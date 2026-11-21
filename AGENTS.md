@@ -26,7 +26,11 @@ Guidelines for agents working in this repository.
    hash. Review `just verify <id>`: every check PASS, every site listing read.
 3. Record the hash in the manifest, commit, and tag `release/<id>`.
 4. Flash only with explicit approval for that release. Its MCU version must be
-   above the installed one on the target valve (see `devices.toml`). First load
+   above the installed one on the target valve (see `devices.toml`). A new
+   valve's entry in the Home Assistant stack's Zigbee2MQTT template (enkidu,
+   `services/homeassistant/templates/zigbee2mqtt.yaml.j2`) must be deployed
+   before its first flash: deploying a change of that template restarts
+   Zigbee2MQTT, which aborts an OTA transfer in progress. First load
    `tools/zigbee2mqtt/abort-ota-end.mjs`, with the valve's IEEE address and the
    release's file version filled in, through Zigbee2MQTT's
    `bridge/request/extension/save`. Then serve the image by replacing the
